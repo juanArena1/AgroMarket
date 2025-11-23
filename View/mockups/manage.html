@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Gestión de Productos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div><div class="top-actions"><a class="btn ghost" href="login.html">Iniciar</a></div></div></header>
+  <main>
+    <section class="section dashboard container">
+      <div class="dashboard-inner">
+        <aside class="sidebar"><div class="sb-brand">AgroMarket</div><ul class="sb-menu"><li class="active">Dashboard</li><li>Mis productos</li><li>Pedidos</li><li>Ventas</li></ul></aside>
+        <div class="dashboard-main">
+          <div class="stats-row"><div class="stat-card"><div class="stat-title">Productos</div><div class="stat-value">24</div></div><div class="stat-card"><div class="stat-title">Ventas</div><div class="stat-value">$3,420</div></div></div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn primary" id="openNewProduct">Nuevo producto</button></div>
+          <div class="table-card"><h3>Mis productos</h3><table class="table"><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="manageRows"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container foot-inner"><div>© 2025 AgroMarket</div></div></footer>
+  <script src="agro-data.js"></script>
+</body>
+</html>

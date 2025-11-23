@@ -1,0 +1,30 @@
+Diagrama de clases (simplificado, ASCII)
+
+Usuario
+ - id: Long
+ - nombre: String
+ - email: String
+ - password: String
+ - rol: Rol
+ - estado: EstadoUsuario
+
+Producto
+ - id: Long
+ - nombre: String
+ - descripcion: String
+ - precio: BigDecimal
+ - stock: Integer
+ - owner: Usuario
+
+Pedido
+ - id: Long
+ - comprador: Usuario
+ - detalles: List<DetallePedido>
+ - total: BigDecimal
+ - estado: EstadoPedido
+
+DetallePedido
+ - id: Long
+ - producto: Producto
+ - cantidad: Integer
+ - precioUnitario: BigDecimal

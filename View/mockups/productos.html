@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Productos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div><nav class="main-nav"><a href="index.html">Inicio</a><a href="productos.html">Productos</a></nav><div class="top-actions"><a class="btn ghost" href="login.html">Iniciar</a></div></div></header>
+  <main>
+    <section class="section container">
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <aside style="width:280px">
+          <div class="card" style="padding:12px">
+            <h4>Filtros</h4>
+            <label>Categoría</label>
+            <select><option>Todos</option><option>Frutas</option><option>Verduras</option></select>
+            <label style="margin-top:8px">Disponibilidad</label>
+            <select><option>Todos</option><option>En stock</option><option>Agotado</option></select>
+            <div style="margin-top:10px"><button class="btn primary">Aplicar</button> <button class="btn outline">Limpiar</button></div>
+          </div>
+        </aside>
+        <div style="flex:1">
+          <h2 class="section-title">Productos</h2>
+          <div class="grid productos-grid" id="productosGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container foot-inner"><div>© 2025 AgroMarket</div><div class="foot-links"><a href="index.html">Inicio</a></div></div></footer>
+  <script src="agro-data.js"></script>
+</body>
+</html>

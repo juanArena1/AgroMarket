@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Conexión BD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+  <style>pre{background:#0f1720;color:#e6fff1;padding:12px;border-radius:8px;overflow:auto}</style>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div></div></header>
+  <main>
+    <section class="section container">
+      <h2>Conexión a la base de datos (UNA sola conexión)</h2>
+      <p class="small">Aquí verás cómo configurar una única conexión de base de datos para el backend Spring Boot. El proyecto usa el mecanismo de auto-configuración de Spring Boot: define <code>spring.datasource.*</code> y evita declarar múltiples <code>DataSource</code> en código.</p>
+
+      <div class="card" style="padding:12px">
+        <div class="small" style="margin-bottom:8px">Ruta del archivo en el proyecto (por defecto):</div>
+        <pre>c:\AgroMarket\src\main\resources\application.properties</pre>
+
+        <h4 style="margin-top:12px">1) Ejemplo: producción con MySQL (archivo <code>application.properties</code>)</h4>
+        <pre>
+spring.profiles.active=prod
+
+spring.datasource.url=jdbc:mysql://127.0.0.1:3306/agromarket_db?useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=1234
+
+# JPA / Hibernate (ajusta según tu preferencia)
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+
+# HikariCP (pool recomendado por Spring Boot)
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.connection-timeout=30000
+        </pre>
+
+        <h4 style="margin-top:12px">2) Ejemplo: desarrollo con H2 en memoria (archivo <code>application-dev.properties</code>)</h4>
+        <pre>
+spring.profiles.active=dev
+
+spring.datasource.url=jdbc:h2:mem:agromarketdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+        </pre>
+
+        <h4 style="margin-top:12px">3) Buenas prácticas — UNA sola conexión</h4>
+        <ul>
+          <li>Usa solamente las propiedades <code>spring.datasource.*</code> para configurar la conexión. Spring Boot creará el <code>DataSource</code> automático.</li>
+          <li>No declares múltiples beans de tipo <code>DataSource</code> en tu código a menos que necesites múltiples bases; si existen, Spring fallará al autoconfigurar. Si hay algún <code>@Bean DataSource</code> en clases de configuración, elimina o comenta el duplicado para mantener una sola conexión.</li>
+          <li>Controla el perfil activo con la variable de entorno o propiedad <code>spring.profiles.active</code> (ver abajo) para alternar entre <code>dev</code> (H2) y <code>prod</code> (MySQL).</li>
+          <li>Configura Hikari (pool) con las propiedades <code>spring.datasource.hikari.*</code> para controlar el tamaño del pool en producción.</li>
+        </ul>
+
+        <h4 style="margin-top:12px">4) Cómo arrancar la app con el perfil deseado</h4>
+        <div class="small">PowerShell (establecer variable y ejecutar mvn):</div>
+        <pre>$env:SPRING_PROFILES_ACTIVE='dev'; mvn spring-boot:run</pre>
+        <div class="small">Windows CMD:</div>
+        <pre>set SPRING_PROFILES_ACTIVE=dev && mvn spring-boot:run</pre>
+        <div class="small">Si ejecutas el JAR directamente (seleccionar perfil):</div>
+        <pre>java -jar -Dspring.profiles.active=prod target\agromarket-0.0.1-SNAPSHOT.jar</pre>
+
+        <h4 style="margin-top:12px">5) Nota sobre conexiones en código</h4>
+        <div class="small">Si en algún momento ves errores como <em>"No qualifying bean of type 'javax.sql.DataSource' available"</em> o <em>"expected single matching bean but found 2"</em>, revisa tus clases de configuración y elimina definiciones repetidas de <code>DataSource</code>. Para la mayoría de los proyectos, la configuración por propiedades y Spring Boot auto-config es suficiente.</div>
+
+        <h4 style="margin-top:12px">6) Resumen rápido</h4>
+        <ul>
+          <li>Mantén un solo conjunto de propiedades <code>spring.datasource.*</code> por perfil (dev/prod).</li>
+          <li>Usa <code>application.properties</code> para producción y <code>application-dev.properties</code> para desarrollo H2.</li>
+          <li>Controla el perfil activo con la variable de entorno <code>SPRING_PROFILES_ACTIVE</code> o con la propiedad JVM <code>-Dspring.profiles.active=...</code>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container foot-inner"><div>© 2025 AgroMarket</div></div></footer>
+</body>
+</html>

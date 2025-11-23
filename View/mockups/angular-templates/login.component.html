@@ -1,0 +1,16 @@
+<!-- LoginComponent template -->
+<div class="auth-page">
+  <div class="auth-card">
+    <h3>Iniciar sesión</h3>
+    <form (ngSubmit)="login()">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="model.email" name="email" required />
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="model.password" name="password" required />
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn primary" type="submit">Entrar</button>
+        <a routerLink="/register" class="btn link">Registrarse</a>
+      </div>
+    </form>
+  </div>
+</div>

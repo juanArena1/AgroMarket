@@ -1,0 +1,42 @@
+<!-- HomeComponent template (Angular) -->
+<div class="view-container container">
+  <div class="hero-inner">
+    <div>
+      <h1>Productos frescos, directo del productor</h1>
+      <p class="lead">Conecta con agricultores locales. Compra al por menor o vende tus cosechas en una plataforma segura y fácil.</p>
+      <div class="hero-ctas">
+        <a routerLink="/productos" class="btn primary">Explorar productos</a>
+        <a routerLink="/manage" class="btn outline">Vender ahora</a>
+      </div>
+      <div class="trust-cards">
+        <div class="trust">Pago seguro</div>
+        <div class="trust">Entrega confiable</div>
+        <div class="trust">Calidad garantizada</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <!-- SVG placeholder for hero -->
+        <svg class="hero-illustration" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#E9FBEE"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+          <rect fill="url(#g1)" x="0" y="0" width="520" height="360" rx="18"></rect>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="page-title">Productos destacados</h2>
+    <div class="productos-grid">
+      <!-- Use *ngFor="let p of products" in Angular component -->
+      <div class="product-card" *ngFor="let p of products | slice:0:8">
+        <div class="p-img"><div class="p-placeholder">Img</div></div>
+        <div class="p-body">
+          <div class="p-title">{{p.nombre}}</div>
+          <div class="p-sub">Stock: {{p.stock}}</div>
+          <div class="p-foot"><div class="p-price">${{p.precio}}</div><a [routerLink]="['/producto',p.id]" class="btn small">Ver</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

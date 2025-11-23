@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Iniciar sesión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div></div></header>
+  <main>
+    <section class="section auth container">
+      <div class="auth-grid">
+        <div class="auth-visual"><h3>Únete a AgroMarket</h3><p>Vende o compra productos locales.</p><div class="auth-illus">Ilustración CSS</div></div>
+        <div class="auth-form">
+          <div class="card">
+            <h3>Iniciar sesión</h3>
+            <form id="loginForm">
+              <label>Email</label>
+              <input id="li-email" type="email" required>
+              <label>Contraseña</label>
+              <input id="li-pass" type="password" required>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Entrar</button>
+                <a class="btn outline" href="register.html">Crear cuenta</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container foot-inner"><div>© 2025 AgroMarket</div><div class="foot-links"><a href="index.html">Inicio</a></div></div></footer>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', e=>{ e.preventDefault(); alert('Mock login — aquí podrías llamar al API'); });
+  </script>
+</body>
+</html>

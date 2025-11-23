@@ -1,0 +1,36 @@
+<!-- ProductosComponent template -->
+<div class="view-container container">
+  <h2 class="page-title">Productos</h2>
+  <div style="display:flex;gap:20px;align-items:flex-start">
+    <aside style="width:280px">
+      <div class="card" style="padding:12px">
+        <h4>Filtros</h4>
+        <label>Categoría</label>
+        <select [(ngModel)]="filters.category">
+          <option value="all">Todos</option>
+          <option value="frutas">Frutas</option>
+          <option value="verduras">Verduras</option>
+        </select>
+        <label style="margin-top:8px">Disponibilidad</label>
+        <select [(ngModel)]="filters.stock">
+          <option value="all">Todos</option>
+          <option value="in">En stock</option>
+          <option value="out">Agotado</option>
+        </select>
+        <div style="margin-top:10px"><button class="btn primary" (click)="applyFilters()">Aplicar</button> <button class="btn outline" (click)="clearFilters()">Limpiar</button></div>
+      </div>
+    </aside>
+    <div style="flex:1">
+      <div class="productos-grid">
+        <div class="product-card" *ngFor="let p of products">
+          <div class="p-img"><div class="p-placeholder">Img</div></div>
+          <div class="p-body">
+            <div class="p-title">{{p.nombre}}</div>
+            <div class="p-sub">Stock: {{p.stock}}</div>
+            <div class="p-foot"><div class="p-price">${{p.precio}}</div><a [routerLink]="['/producto',p.id]" class="btn small">Ver</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

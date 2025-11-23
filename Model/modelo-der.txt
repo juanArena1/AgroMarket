@@ -1,0 +1,11 @@
+Modelo Entidad-Relación (DER) - ASCII
+
+Usuario (1) --- (N) Producto
+Usuario (1) --- (N) Pedido
+Pedido (1) --- (N) DetallePedido
+Producto (1) --- (N) DetallePedido
+
+Explicación:
+- Un `Usuario` puede publicar muchos `Producto` (relación 1..N).
+- Un `Usuario` (rol COMPRADOR) puede generar muchos `Pedido` (1..N).
+- Un `Pedido` contiene muchos `DetallePedido` (1..N), y cada `DetallePedido` referencia a un `Producto`.

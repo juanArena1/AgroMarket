@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="productos.html" class="nav-link">Productos</a>
+        <a href="manage.html" class="nav-link">Vender</a>
+        <a href="profile.html" class="nav-link">Perfil</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn ghost" href="login.html">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1>Productos frescos, directo del productor</h1>
+          <p class="lead">Compra y vende productos agrícolas con trazabilidad y confianza.</p>
+          <div class="hero-ctas">
+            <a class="btn primary" href="productos.html">Explorar productos</a>
+            <a class="btn outline" href="manage.html">Vender ahora</a>
+          </div>
+          <div class="trust-cards">
+            <div class="trust">Pago seguro</div>
+            <div class="trust">Entrega confiable</div>
+            <div class="trust">Calidad garantizada</div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card">
+            <svg viewBox="0 0 520 360" class="hero-illustration" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#E9FBEE" />
+                  <stop offset="1" stop-color="#FFFFFF" />
+                </linearGradient>
+              </defs>
+              <rect fill="url(#g)" x="0" y="0" width="520" height="360" rx="18"></rect>
+              <g transform="translate(28,28)">
+                <circle cx="80" cy="80" r="56" fill="#1DB954" opacity="0.07"></circle>
+                <rect x="160" y="30" width="280" height="180" rx="12" fill="#FFFFFF" stroke="#E6EEF2"></rect>
+                <text x="180" y="70" font-size="18" fill="#0F1720">Ilustración CSS</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Productos destacados</h2>
+      <div class="grid productos-grid" id="productosGrid"></div>
+    </section>
+
+    <section class="section why container">
+      <h2 class="section-title">Por qué elegir AgroMarket</h2>
+      <div class="why-grid">
+        <div class="why-card"><div class="icon">🌿</div><h3>Directo del campo</h3><p>Conecta con productores locales.</p></div>
+        <div class="why-card"><div class="icon">⚡</div><h3>Rápido y seguro</h3><p>Compra con confianza.</p></div>
+        <div class="why-card"><div class="icon">🤝</div><h3>Comunidad</h3><p>Soporte y relaciones directas.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-inner"><div>© 2025 AgroMarket</div><div class="foot-links"><a href="db-connection.html">Conexión BD</a> · Política · Ayuda</div></div>
+  </footer>
+
+<script src="agro-data.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgroMarket — Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/agro-style.css">
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><div class="brand"><div class="logo-mark">🍃</div><div class="logo-text">AgroMarket</div></div></div></header>
+  <main>
+    <section class="section auth container">
+      <div class="auth-grid">
+        <div class="auth-visual"><h3>Crear cuenta</h3><p>Regístrate como Comprador o Agricultor.</p><div class="auth-illus">Ilustración CSS</div></div>
+        <div class="auth-form">
+          <div class="card">
+            <h3>Registro</h3>
+            <form id="regForm">
+              <label>Nombre</label>
+              <input id="r-name" required>
+              <label>Email</label>
+              <input id="r-email" type="email" required>
+              <label>Contraseña</label>
+              <input id="r-pass" type="password" required>
+              <label>Rol</label>
+              <select id="r-role"><option>COMPRADOR</option><option>AGRICULTOR</option></select>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Crear cuenta</button>
+                <a class="btn outline" href="login.html">Ya tengo cuenta</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container foot-inner"><div>© 2025 AgroMarket</div><div class="foot-links"><a href="index.html">Inicio</a></div></div></footer>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', e=>{ e.preventDefault(); alert('Mock register — aquí podrías llamar al API'); });
+  </script>
+</body>
+</html>
